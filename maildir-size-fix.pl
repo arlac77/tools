@@ -13,7 +13,7 @@ use strict;
 
 my $maildirlock_path = "/usr/local/libexec/dovecot/maildirlock";
 # Check if the maildirlock_path exists.
--e $maildirlock_path or die "maildirlock file /usr/local/libexec/dovecot/maildirlock does not seem to exist, consider checking its location and edit this script if required";
+#-e $maildirlock_path or die "maildirlock file $maildirlock_path does not seem to exist, consider checking its location and edit this script if required";
 
 # If UIDLs are based on filename and no P<uidl> entry already exist for
 # a message, write a P<original filename> entry so it doesn't change when
@@ -99,7 +99,7 @@ sub scan_maildir {
     }
     
     if ($newfname ne $fname) {
-      print "Renaming: $fname -> $newfname\n" if ($verbose);
+      print "Renaming: $dir/$fname -> $dir/$newfname\n" if ($verbose);
       $$renames{$path} = "$dir/$newfname";
     }
   }
