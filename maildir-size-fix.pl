@@ -11,7 +11,7 @@
 use File::Basename;
 use strict;
 
-my $maildirlock_path = "/usr/local/libexec/dovecot/maildirlock";
+my $maildirlock_path; #"/usr/local/libexec/dovecot/maildirlock";
 # Check if the maildirlock_path exists.
 #-e $maildirlock_path or die "maildirlock file $maildirlock_path does not seem to exist, consider checking its location and edit this script if required";
 
@@ -165,11 +165,14 @@ sub maildir_fix_once {
   scan_maildir("$path/cur", \%renames);
 
   return 0 if (scalar keys %renames == 0);
-  
+
+  my $pid;
+  if($maildirlock_path) {  
   open my $output, "-|", $maildirlock_path, ($path, "30");
-  my $pid = <$output>;
+  $pid = <$output>;
   close $output;
-  
+  }
+
   foreach my $src (keys %renames) {
     my $dest = $renames{$src};
     $retry = 1 if (!rename($src, $dest));
@@ -177,7 +180,7 @@ sub maildir_fix_once {
   
   dovecot_uidlist_fix($path, \%renames);
   
-  kill 15, $pid;
+  kill 15, $pid if $maildirlock_path;
   return $retry;
 }
 
