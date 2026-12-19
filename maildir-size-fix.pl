@@ -48,6 +48,8 @@ sub maildir_get_size {
     $program = "gunzip";
   } elsif ($type =~ /bzip2/) {
     $program = "bunzip2";
+  } elsif ($type =~ /Zstandard/) {
+    $program = "zstdcat";
   } else {
     my @stat = stat($path);
     return undef if scalar @stat == 0;
