@@ -199,12 +199,12 @@ sub maildir_fix {
     if (opendir my $dh, $maildir_path) {
       @files = readdir($dh);
       foreach my $fname (@files) {
-	next if ($fname eq "." || $fname eq "..");
+	      next if ($fname eq "." || $fname eq "..");
 	
-	my $path = "$maildir_path/$fname";
-	if (-d $path) {
-	  maildir_fix($path);
-	}
+	      my $path = "$maildir_path/$fname";
+	      if (-d $path) {
+	        maildir_fix($path);
+	      }
       }
       closedir $dh;
     }
