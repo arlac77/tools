@@ -80,12 +80,12 @@ sub scan_maildir {
       my ($base_fname_no_size, $fname_size, $flags) = ($1, $2, $3);
       
       if ($fix_existing_size) {
-	my $real_size = maildir_get_size($path);
-	next if $real_size == undef;
-	if ($real_size != $fname_size) {
-	  # incorrect size. fix the S=size, but remove W=size if it exists
-	  $newfname = "$base_fname_no_size,S=$real_size$flags";
-	}
+	      my $real_size = maildir_get_size($path);
+	      next if $real_size == undef;
+	      if ($real_size != $fname_size) {
+	        # incorrect size. fix the S=size, but remove W=size if it exists
+	        $newfname = "$base_fname_no_size,S=$real_size$flags";
+	      }
       }
     } elsif ($add_missing_size) {
       # Missing S=size, add it
@@ -93,10 +93,10 @@ sub scan_maildir {
       next if $real_size == undef;
       
       if ($fname =~ /^([^:]*)(:.*)$/) {
-	my ($base_fname, $flags) = ($1, $2);
-	$newfname = "$base_fname,S=$real_size$flags";
+	      my ($base_fname, $flags) = ($1, $2);
+	      $newfname = "$base_fname,S=$real_size$flags";
       } else {
-	$newfname = "$fname,S=$real_size";
+	      $newfname = "$fname,S=$real_size";
       }
     }
     
@@ -141,11 +141,11 @@ sub dovecot_uidlist_fix {
       $base_fname =~ s/:.*$//;
       my $new_fname = $base_renames{$base_fname};
       if (!$new_fname || !$preserve_pop3_uidl || $extra =~ /\bP/) {
-	$fname = $new_fname if ($new_fname);
-	print $fout "$uid $extra:$fname\n";
+	      $fname = $new_fname if ($new_fname);
+	      print $fout "$uid $extra:$fname\n";
       } else {
-	$fname =~ s/:.*$//;
-	print $fout "$uid P$fname $extra:$new_fname\n";
+	      $fname =~ s/:.*$//;
+	      print $fout "$uid P$fname $extra:$new_fname\n";
       }
     } else {
       print $fout "$_\n";
